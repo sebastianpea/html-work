@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scannor QA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f1f3f5;
+      color: #1a1a2e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #e4e7ec;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 56px;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 600;
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+      padding: 2px 7px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      background: none;
+      border: 1px solid #e4e7ec;
+      color: #6b7280;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-ghost:hover { background: #f9fafb; border-color: #d1d5db; color: #374151; }
+
+    .btn-primary {
+      background: #2563eb;
+      border: none;
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: #1d4ed8; }
+
+    /* NAV TABS */
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid #e4e7ec;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 32px;
+      gap: 2px;
+    }
+
+    .nav-tab {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6b7280;
+      padding: 12px 16px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-tab:hover { color: #374151; }
+
+    .nav-tab.active {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+      font-weight: 600;
+    }
+
+    .nav-badge {
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 20px;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      padding: 28px 32px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* CARDS */
+    .card {
+      background: #fff;
+      border: 1px solid #e4e7ec;
+      border-radius: 12px;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0f2f5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-body { padding: 20px; }
+
+    /* CAMERA */
+    .camera-viewport {
+      background: #f8f9fb;
+      border: 1px solid #e4e7ec;
+      border-radius: 8px;
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .camera-placeholder-icon {
+      width: 48px;
+      height: 48px;
+      color: #d1d5db;
+    }
+
+    .camera-placeholder-text {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .camera-live-indicator {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid #e4e7ec;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+    }
+
+    /* CONTROLS */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .ctrl {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: filter 0.15s, transform 0.1s;
+    }
+
+    .ctrl:hover { filter: brightness(0.95); }
+    .ctrl:active { transform: scale(0.97); }
+
+    .ctrl-start { background: #f0fdf4; border-color: #86efac; color: #16a34a; }
+    .ctrl-pause { background: #fefce8; border-color: #fde047; color: #a16207; }
+    .ctrl-stop  { background: #fef2f2; border-color: #fca5a5; color: #dc2626; }
+
+    /* ANALYSIS */
+    .analysis-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Alert banner */
+    .alert-banner {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .alert-icon {
+      font-size: 18px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .alert-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #92400e;
+      margin-bottom: 2px;
+    }
+
+    .alert-sub {
+      font-size: 13px;
+      color: #b45309;
+    }
+
+    .alert-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #fde68a;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
+
+    /* Metrics grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: #fff;
+      border: 1px solid #e4e7ec;
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: #6b7280;
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .metric-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1;
+    }
+
+    .metric-unit {
+      font-size: 14px;
+      font-weight: 500;
+      color: #9ca3af;
+      margin-left: 3px;
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 5px;
+    }
+
+    /* Suggestion */
+    .suggestion-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .suggestion-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin-bottom: 3px;
+    }
+
+    .suggestion-text {
+      font-size: 13px;
+      color: #3b82f6;
+      line-height: 1.5;
+    }
+
+    /* SVG icons */
+    svg.ic { display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      Scannor QA
+      <span class="brand-badge">BETA</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-ghost">
+        <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+        Buscar
+      </button>
+      <button class="btn-primary">Iniciar sesión</button>
+    </div>
+  </header>
+
+  <!-- NAV TABS -->
+  <nav class="navbar">
+    <div class="nav-tab">
+      <svg class="ic" style="width:14px;height:14px;color:#6b7280" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Nuevo objeto
+    </div>
+    <div class="nav-tab active">
+      <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Análisis
+    </div>
+    <div class="nav-tab">
+      <svg class="ic" style="width:14px;height:14px;color:#6b7280" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 0-14.14 0M21.9 12a9.9 9.9 0 0 0-2.93-7.07M2.1 12a9.9 9.9 0 0 1 2.93-7.07M4.93 19.07a10 10 0 0 0 14.14 0"/></svg>
+      Personalización
+    </div>
+    <div class="nav-tab">
+      <svg class="ic" style="width:14px;height:14px;color:#6b7280" viewBox="0 0 24 24"><rect x="2" y="3" width="4" height="18" rx="1"/><rect x="9" y="9" width="4" height="12" rx="1"/><rect x="16" y="5" width="4" height="16" rx="1"/></svg>
+      Resultados
+      <span class="nav-badge">50</span>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- LEFT: CAMERA -->
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">
+            <svg class="ic" style="width:15px;height:15px;color:#6b7280" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="11" rx="2"/><polygon points="22,4 16,8 16,14 22,18"/></svg>
+            Vista previa de la cámara
+          </span>
+          <span style="font-size:11px;color:#9ca3af;">1080p · 30fps</span>
+        </div>
+        <div class="card-body">
+          <div class="camera-viewport">
+            <div class="camera-live-indicator">
+              <div class="live-dot"></div>
+              EN VIVO
+            </div>
+            <svg class="camera-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="14" height="11" rx="2"/>
+              <polygon points="22,4 16,8 16,14 22,18"/>
+            </svg>
+            <span class="camera-placeholder-text">Esperando cámara…</span>
+          </div>
+
+          <div class="controls-row">
+            <button class="ctrl ctrl-start">
+              <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" fill="currentColor" stroke="none"/></svg>
+              Iniciar
+            </button>
+            <button class="ctrl ctrl-pause">
+              <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></svg>
+              Pausar
+            </button>
+            <button class="ctrl ctrl-stop">
+              <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" stroke="none"/></svg>
+              Detener
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: ANALYSIS -->
+    <div class="analysis-col">
+
+      <!-- Alert -->
+      <div class="alert-banner">
+        <span class="alert-icon">⚠️</span>
+        <div>
+          <div class="alert-title">Se encontraron 19 fallas</div>
+          <div class="alert-sub">Tipo de falla detectado:</div>
+          <div class="alert-chip">{TIPODEFALLA}</div>
+        </div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">
+            <svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Duración del material
+          </div>
+          <div class="metric-value">
+            {DUR}<span class="metric-unit">meses</span>
+          </div>
+          <div class="metric-sub">Vida útil estimada</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">
+            <svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20A10 10 0 0 1 12 2z"/><path d="M12 6v6l4 2"/></svg>
+            Calidad del material
+          </div>
+          <div class="metric-value">
+            {CAL}<span class="metric-unit">%</span>
+          </div>
+          <div class="metric-sub">Índice de calidad</div>
+        </div>
+      </div>
+
+      <!-- Suggestion -->
+      <div class="suggestion-card">
+        <svg class="ic" style="width:18px;height:18px;color:#3b82f6;flex-shrink:0;margin-top:1px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div>
+          <div class="suggestion-title">Se sugieren cambios</div>
+          <div class="suggestion-text">El número de fallas supera el umbral permitido. Se recomienda revisar el proceso de manufactura antes de continuar.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
